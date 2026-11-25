@@ -8,8 +8,10 @@ import {
 
 export async function PATCH(
   request: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
+  const { id } = await params;
+
   try {
     const body = await request.json();
     const { status, interview } = body as {
@@ -23,7 +25,7 @@ export async function PATCH(
 
     // Fetch current application with job info before update
     const existing = await prisma.jobApplication.findUnique({
-      where: { id: parseInt(params.id) },
+      where: { id: parseInt(id) },
       include: { job: { select: { title: true } } },
     });
 
@@ -37,7 +39,7 @@ export async function PATCH(
     const previousStatus = existing.status;
 
     const application = await prisma.jobApplication.update({
-      where: { id: parseInt(params.id) },
+      where: { id: parseInt(id) },
       data: { status: status as any },
     });
 
