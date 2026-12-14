@@ -20,6 +20,18 @@ export default function ValuesSection() {
       description:
         "We embrace diversity and foster an inclusive environment where every individual feels valued, supported, and empowered to grow and succeed.",
     },
+    {
+      title: "Recognizing Contributions, Rewarding Impact",
+      tagline: "Acknowledging Success",
+      description:
+        "We recognize and celebrate contributions through thoughtful reward and recognition programs that inspire, motivate, and provide meaningful benefits.",
+    },
+    {
+      title: "Empathy in Action",
+      tagline: "Care that Creates Impact",
+      description:
+        "We cultivate a culture of empathy and proactive support, committed to making a meaningful impact on the lives of our colleagues.",
+    },
   ];
 
   return (
